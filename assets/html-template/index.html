@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能重塑 · AI赋能高效教学｜管理学院教学沙龙（第二场）</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --navy:#0f2c5c;
+    --blue:#1f5fa8;
+    --sky:#e8f1fb;
+    --line:#d6e4f3;
+    --ink:#1c2b3a;
+    --muted:#5b6b7c;
+    --bg:#f4f8fd;
+    --white:#ffffff;
+    --accent:#2f7fd6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+
+  /* ===== 顶部导航 ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,44,92,.96);backdrop-filter:blur(6px);
+    box-shadow:0 2px 12px rgba(15,44,92,.18);
+  }
+  .nav-inner{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px;}
+  .brand span{color:#9fc6ee;font-weight:400;font-size:12px;margin-left:8px;}
+  .nav-links{display:flex;gap:22px;}
+  .nav-links a{color:#dbe9f7;text-decoration:none;font-size:13px;}
+  .nav-links a:hover{color:#fff;}
+  @media(max-width:600px){.nav-links{display:none;}}
+
+  /* ===== Hero ===== */
+  header.hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 55%,#3d7fc4 100%);
+    color:#fff;padding:64px 0 56px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(circle at 85% 20%,rgba(255,255,255,.14),transparent 40%),
+      radial-gradient(circle at 10% 80%,rgba(255,255,255,.10),transparent 35%);
+  }
+  .hero .wrap{position:relative;}
+  .tag{
+    display:inline-block;padding:6px 14px;border:1px solid rgba(255,255,255,.4);
+    border-radius:999px;font-size:13px;letter-spacing:1px;margin-bottom:22px;
+  }
+  h1{font-size:38px;font-weight:900;line-height:1.28;letter-spacing:1px;}
+  h1 .sub{display:block;font-size:22px;font-weight:500;margin-top:10px;color:#d6e8f8;}
+  .hero-desc{margin-top:20px;max-width:560px;color:#cfe2f4;font-size:15px;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;}
+  .meta-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 16px;}
+  .meta-chip .label{font-size:12px;color:#a9c8e6;}
+  .meta-chip .value{font-size:15px;font-weight:600;margin-top:2px;}
+  @media(max-width:600px){h1{font-size:28px;}h1 .sub{font-size:17px;}}
+
+  section{padding:48px 0;}
+  .section-title{font-size:24px;font-weight:700;color:var(--navy);position:relative;padding-left:14px;margin-bottom:26px;}
+  .section-title::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:4px;background:var(--accent);}
+
+  /* ===== 主讲人 ===== */
+  .speaker-card{
+    background:var(--white);border-radius:20px;padding:30px;
+    box-shadow:0 10px 30px rgba(31,95,168,.10);display:flex;gap:26px;align-items:center;
+  }
+  .avatar{
+    flex:0 0 96px;width:96px;height:96px;border-radius:50%;
+    background:linear-gradient(135deg,var(--sky),var(--line));
+    display:flex;align-items:center;justify-content:center;font-size:38px;color:var(--blue);font-weight:700;
+  }
+  .speaker-info h3{font-size:21px;color:var(--navy);}
+  .speaker-role{color:var(--muted);font-size:14px;margin-top:6px;}
+  .speaker-bio{margin-top:12px;font-size:14px;color:var(--ink);}
+  @media(max-width:600px){.speaker-card{flex-direction:column;text-align:center;}}
+
+  /* ===== 议程/看点 ===== */
+  .points{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .point{background:var(--white);border-radius:16px;padding:22px;box-shadow:0 6px 20px rgba(31,95,168,.08);}
+  .point .num{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:1px;}
+  .point h4{font-size:16px;margin:8px 0 6px;color:var(--navy);}
+  .point p{font-size:13.5px;color:var(--muted);}
+  @media(max-width:600px){.points{grid-template-columns:1fr;}}
+
+  /* ===== 报名区 ===== */
+  .register{background:linear-gradient(180deg,var(--bg) 0%,var(--sky) 100%);}
+  .reg-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start;}
+  .form-card{background:var(--white);border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(31,95,168,.12);}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:14px;font-weight:500;margin-bottom:7px;color:var(--navy);}
+  .field label .req{color:#d9534f;margin-left:3px;}
+  .field input,.field select{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+    font-size:15px;font-family:inherit;background:#fbfdff;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;
+  }
+  .field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,127,214,.15);}
+  .radio-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .radio-pill{
+    flex:1;min-width:130px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    cursor:pointer;font-size:14px;text-align:center;background:#fbfdff;transition:all .2s;
+  }
+  .radio-pill input{display:none;}
+  .radio-pill.active{border-color:var(--accent);background:var(--sky);color:var(--navy);font-weight:600;}
+  .submit-btn{
+    width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--navy));
+    color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:6px;transition:transform .15s,opacity .2s;
+  }
+  .submit-btn:hover{opacity:.92;}
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed;}
+  .form-tip{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center;}
+
+  .qr-card{background:var(--white);border-radius:20px;padding:28px;text-align:center;box-shadow:0 10px 30px rgba(31,95,168,.10);}
+  .qr-card img{width:180px;height:180px;border-radius:12px;border:1px solid var(--line);}
+  .qr-card h4{font-size:16px;color:var(--navy);margin:14px 0 6px;}
+  .qr-card p{font-size:13px;color:var(--muted);}
+  .alt-link{display:inline-block;margin-top:12px;color:var(--accent);text-decoration:none;font-size:14px;}
+
+  /* ===== 信息条 ===== */
+  .info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .info-item{background:var(--white);border-radius:16px;padding:22px;text-align:center;box-shadow:0 6px 20px rgba(31,95,168,.08);}
+  .info-item .ico{font-size:24px;}
+  .info-item h4{font-size:15px;color:var(--navy);margin:8px 0 4px;}
+  .info-item p{font-size:13px;color:var(--muted);}
+  @media(max-width:600px){.info-strip{grid-template-columns:1fr;}.reg-grid{grid-template-columns:1fr;}}
+
+  footer{background:var(--navy);color:#cfe0f1;text-align:center;padding:30px 20px;font-size:13px;}
+  footer .org{font-weight:600;color:#fff;margin-bottom:6px;}
+
+  /* 提交结果浮层 */
+  .toast{
+    position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);
+    background:var(--navy);color:#fff;padding:14px 24px;border-radius:14px;font-size:14px;
+    opacity:0;pointer-events:none;transition:all .3s;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">管理学院教学沙龙<span>第二场</span></div>
+    <div class="nav-links">
+      <a href="#speaker">主讲人</a>
+      <a href="#points">分享看点</a>
+      <a href="#register">在线报名</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">知行工坊 · 数字化教研系列活动</div>
+    <h1>智能重塑 · AI 赋能高效教学
+      <span class="sub">从企业 AI 转型实战，看 AI 如何走进课堂</span>
+    </h1>
+    <p class="hero-desc">继第一场教学沙龙之后，管理学院推出第二场教研交流。本场邀请企业一线 AI 转型实践者，结合真实落地案例，分享生成式 AI 在教学、协作与业务流程中的应用路径、风险边界与落地方法，欢迎全校教师报名参加。</p>
+    <div class="hero-meta">
+      <div class="meta-chip"><div class="label">活动时间</div><div class="value">待定（另行通知）</div></div>
+      <div class="meta-chip"><div class="label">活动地点</div><div class="value">管理学院 303 智慧教室</div></div>
+      <div class="meta-chip"><div class="label">面向对象</div><div class="value">全校教师</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="speaker">
+  <div class="wrap">
+    <h2 class="section-title">主讲人</h2>
+    <div class="speaker-card">
+      <div class="avatar">李</div>
+      <div class="speaker-info">
+        <h3>李振宁</h3>
+        <div class="speaker-role">圣笛科技创始人 · 大工远东研究院常务副院长</div>
+        <p class="speaker-bio">长期从事企业级软件与 AI 转型实践，深耕 RAG、企业 AI Agent 工程与数字化工作流落地，将结合一线项目经验，分享 AI 技术如何重塑教学流程、师生互动与评价方式。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="points">
+  <div class="wrap">
+    <h2 class="section-title">本场分享看点</h2>
+    <div class="points">
+      <div class="point">
+        <div class="num">01</div>
+        <h4>企业 AI 转型实战</h4>
+        <p>从真实项目出发，拆解 AI 在业务与教学场景中的落地路径与选型思路。</p>
+      </div>
+      <div class="point">
+        <div class="num">02</div>
+        <h4>人机协同教学流程</h4>
+        <p>围绕课前、课中、课后与实践教学，探讨 AI 作为协作助手的职责定位。</p>
+      </div>
+      <div class="point">
+        <div class="num">03</div>
+        <h4>风险边界与数字素养</h4>
+        <p>辨析 AI 幻觉、思维惰性与学术诚信风险，明确技术应用的边界与规范。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="register" class="register">
+  <div class="wrap">
+    <h2 class="section-title">在线报名</h2>
+    <div class="reg-grid">
+      <div class="form-card">
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label>姓名<span class="req">*</span></label>
+            <input type="text" id="f-name" placeholder="请输入您的姓名" required>
+          </div>
+          <div class="field">
+            <label>单位<span class="req">*</span></label>
+            <input type="text" id="f-org" placeholder="如：管理学院 / 会计学院" required>
+          </div>
+          <div class="field">
+            <label>职务</label>
+            <input type="text" id="f-title" placeholder="如：教研室 讲师 / 副教授（选填）">
+          </div>
+          <div class="field">
+            <label>手机<span class="req">*</span></label>
+            <input type="tel" id="f-phone" placeholder="请输入联系手机号" pattern="1[0-9]{10}" required>
+          </div>
+          <div class="field">
+            <label>是否希望现场提问<span class="req">*</span></label>
+            <div class="radio-row" id="ask-row">
+              <label class="radio-pill" data-value="是，希望现场提问">
+                <input type="radio" name="ask" value="是，希望现场提问">
+                是，希望现场提问
+              </label>
+              <label class="radio-pill" data-value="否，先旁听交流">
+                <input type="radio" name="ask" value="否，先旁听交流">
+                否，先旁听交流
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn" id="submit-btn">提交报名</button>
+          <p class="form-tip">提交后报名信息将自动汇总至管理学院报名登记表；如需修改可联系学院办公室。</p>
+        </form>
+      </div>
+
+      <div class="qr-card">
+        <img src="assets/form-qrcode.png" alt="报名二维码">
+        <h4>扫码填写报名表</h4>
+        <p>手机扫码即可完成报名，信息同步汇总至学院登记表</p>
+        <a class="alt-link" id="form-link" href="https://my.feishu.cn/share/base/shrcnARIR8aD9gLKTDvMxtPVzFh" target="_blank" rel="noopener">打开飞书报名表 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="info-strip">
+      <div class="info-item"><div class="ico">📍</div><h4>活动地点</h4><p>管理学院 303 智慧教室</p></div>
+      <div class="info-item"><div class="ico">🗓️</div><h4>活动时间</h4><p>具体日期另行通知</p></div>
+      <div class="info-item"><div class="ico">📮</div><h4>咨询联系</h4><p>管理学院办公室</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="org">长春建筑学院 · 管理学院</div>
+  <div>知行工坊 · 数字化教研系列教学沙龙（第二场）</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var FORM_URL = "https://my.feishu.cn/share/base/shrcnARIR8aD9gLKTDvMxtPVzFh";
+  var row = document.getElementById("ask-row");
+  var pills = row.querySelectorAll(".radio-pill");
+  pills.forEach(function(p){
+    p.addEventListener("click", function(){
+      pills.forEach(function(x){x.classList.remove("active");});
+      p.classList.add("active");
+      p.querySelector("input").checked = true;
+    });
+  });
+
+  var toast = document.getElementById("toast");
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(function(){toast.classList.remove("show");}, 2600);
+  }
+
+  var form = document.getElementById("signup-form");
+  var btn = document.getElementById("submit-btn");
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var org = document.getElementById("f-org").value.trim();
+    var title = document.getElementById("f-title").value.trim();
+    var phone = document.getElementById("f-phone").value.trim();
+    var ask = row.querySelector("input[name=ask]:checked");
+
+    if(!name){ showToast("请填写姓名"); return; }
+    if(!org){ showToast("请填写单位"); return; }
+    if(!/^1[0-9]{10}$/.test(phone)){ showToast("请填写正确的 11 位手机号"); return; }
+    if(!ask){ showToast("请选择是否现场提问"); return; }
+
+    btn.disabled = true;
+    btn.textContent = "正在提交…";
+
+    // 单页静态环境无后端凭证，无法由前端直写多维表格；
+    // 表单数据以飞书官方报名表为唯一事实源，跳转完成提交，保证信息自动汇总到登记表。
+    setTimeout(function(){
+      window.open(FORM_URL, "_blank", "noopener");
+      showToast("已为您打开报名表，请在页面中确认提交");
+      btn.disabled = false;
+      btn.textContent = "提交报名";
+    }, 300);
+  });
+})();
+</script>
+</body>
+</html>

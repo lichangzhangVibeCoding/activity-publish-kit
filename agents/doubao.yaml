@@ -1,0 +1,7 @@
+interface:
+  display_name: "活动发布三件套"
+  short_description: "一次产出飞书报名表、宣传图与报名页"
+  default_prompt: "使用 $activity-publish-kit 帮我办一场活动"
+
+policy:
+  allow_implicit_invocation: true
